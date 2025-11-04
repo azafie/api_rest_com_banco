@@ -1,0 +1,93 @@
+//regras mais simples
+
+import js from '@eslint/js';
+import globals from 'globals';
+
+export default [
+  js.configs.recommended,
+  {
+    files: ['**/*.{js,mjs,cjs}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+        ...globals.es2020,
+      },
+    },
+    rules: {
+      // 🔤 ASPAS - Escolha UMA das opções:
+      'quotes': ['error', 'single'], // Aspas simples (recomendado)
+      // 'quotes': ['error', 'double'], // Aspas duplas
+
+      // 🔚 PONTO E VÍRGULA - Escolha UMA das opções:
+      'semi': ['error', 'always'], // Com ponto e vírgula (recomendado)
+      // 'semi': ['error', 'never'], // Sem ponto e vírgula
+
+      // 📐 INDENTAÇÃO - Escolha UMA das opções:
+      'indent': ['error', 2], // 2 espaços (recomendado)
+      // 'indent': ['error', 4], // 4 espaços
+      // 'indent': ['error', 'tab'], // Tabs
+
+      // 📝 ESTILO DE CÓDIGO
+      'comma-dangle': ['error', 'always-multiline'], // Vírgula no final em objetos/arrays multi-linha
+      'arrow-parens': ['error', 'always'], // Sempre usar parênteses em arrow functions
+      'no-trailing-spaces': 'error', // Proíbe espaços no final das linhas
+      'eol-last': ['error', 'always'], // Sempre nova linha no final do arquivo
+      
+      // 🚨 BOAS PRÁTICAS
+      'prefer-const': 'error', // Preferir const quando possível
+      'no-unused-vars': ['error', { argsIgnorePattern: 'next' }], // SUA REGRA - ignora 'next' em parâmetros não usados
+      'no-console': 'warn', // Avisa sobre console.log (útil para produção)
+      'no-var': 'error', // Proíbe uso de var
+      
+      // 🔄 OUTRAS REGRAS ÚTEIS
+      'object-curly-spacing': ['error', 'always'], // Espaços dentro de chaves
+      'array-bracket-spacing': ['error', 'never'], // Sem espaços dentro de colchetes
+
+      // ✅ SUAS REGRAS PERSONALIZADAS
+      'class-methods-use-this': 'off', // SUA REGRA - desativa obrigação de usar 'this' em métodos de classe
+      'no-param-reassign': 'off', // SUA REGRA - permite reatribuição de parâmetros
+      'camelcase': 'off', // SUA REGRA - desativa obrigação de camelCase
+    },
+  },
+];
+
+
+
+
+import js from '@eslint/js';
+import globals from 'globals';
+
+export default [
+  js.configs.recommended,
+  {
+    files: ['**/*.{js,mjs,cjs}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+    rules: {
+      // REGRAS ESSENCIAIS
+      'quotes': ['error', 'single'],
+      'semi': ['error', 'always'],
+      'indent': ['error', 2],
+      'comma-dangle': ['error', 'always-multiline'],
+      'no-trailing-spaces': 'error',
+      'prefer-const': 'error',
+      
+      // SUAS REGRAS PERSONALIZADAS
+      'no-unused-vars': ['error', { argsIgnorePattern: 'next' }],
+      'class-methods-use-this': 'off',
+      'no-param-reassign': 'off',
+      'camelcase': 'off',
+    },
+  },
+];
+
+correção npx eslint --fix src --ext .js

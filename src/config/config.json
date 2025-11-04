@@ -1,0 +1,27 @@
+{
+  "development": {
+    "username": "root",
+    "password": "Toor",
+    "database": "api_bd",
+    "host": "192.168.3.10",
+    "port": 5432,
+    "dialect": "postgres",
+    "logging": false
+  },
+  "test": {
+    "username": "root",
+    "password": "Toor",
+    "database": "api_bd_test",
+    "host": "192.168.3.10",
+    "dialect": "postgres",
+    "logging": false
+  },
+  "production": {
+    "username": "root",
+    "password": "Toor", 
+    "database": "api_bd_prod",
+    "host": "192.168.3.10",
+    "dialect": "postgres",
+    "logging": false
+  }
+}
